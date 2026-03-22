@@ -1,0 +1,60 @@
+# Chest Xras
+Chest Xras/chest_xray/
+Chest Xras.zip
+
+# face_project
+face_project/dataset/
+face_project/*.pyc
+
+# llm council
+llm council/__pycache__/
+llm council/*.db
+llm council/.env
+llm council/council_history.db
+llm council/*.pyc
+
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
