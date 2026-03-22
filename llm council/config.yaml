@@ -1,0 +1,84 @@
+name: "My LLM Council"
+version: "1.0"
+
+council:
+  members:
+    - name: "Qwen Analyst"
+      provider: "ollama"
+      model: "qwen2.5:7b"
+      role: "Mathematical reasoning and analytical thinking specialist"
+      temperature: 0.7
+      enabled: true
+    
+    - name: "Groq Reasoner"
+      provider: "groq"
+      model: "llama-3.3-70b-versatile"
+      role: "Deep reasoning and complex problem-solving expert"
+      temperature: 0.7
+      enabled: true
+    
+    - name: "Gemini Generalist"
+      provider: "google"
+      model: "gemini-2.0-flash-exp"
+      role: "Balanced perspective with broad knowledge"
+      temperature: 0.7
+      enabled: true
+    
+    - name: "Local Coder"
+      provider: "ollama"
+      model: "qwen2.5-coder:7b"
+      role: "Technical implementation and coding specialist"
+      temperature: 0.7
+      enabled: false
+
+  chairman:
+    name: "Chairman Groq"
+    provider: "groq"
+    model: "llama-3.3-70b-versatile"
+    temperature: 0.6
+
+providers:
+  ollama:
+    base_url: "http://localhost:11434"
+    timeout: 120
+  
+  google:
+    base_url: "https://generativelanguage.googleapis.com/v1beta"
+    timeout: 60
+  
+  groq:
+    base_url: "https://api.groq.com/openai/v1"
+    timeout: 60
+
+behavior:
+  parallel_execution: true
+  max_parallel_workers: 2
+
+presets:
+  local_only:
+    description: "Use only local Ollama models"
+    members:
+      - "Qwen Analyst"
+      - "Local Coder"
+    chairman: "Chairman Llama"
+  
+  high_quality:
+    description: "Best models for important decisions"
+    members:
+      - "Groq Reasoner"
+      - "Gemini Generalist"
+      - "Qwen Analyst"
+    chairman: "Chairman Llama"
+  
+  fast:
+    description: "Quick responses"
+    members:
+      - "Groq Reasoner"
+      - "Gemini Generalist"
+    chairman: "Gemini Generalist"
+
+active_preset: "high_quality"
+
+logging:
+  level: "INFO"
+  log_to_console: true
